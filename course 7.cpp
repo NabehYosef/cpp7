@@ -821,7 +821,7 @@ void PrintAllClientsData(vector <stClient> vClients)
 //=====================================
 //=====================================
 //#49/3 Find Client By Account Number
-bool FindClientByAccountNumber(string AccountNumber, vector<stClient> &vClient, stClient Client) {
+bool FindClientByAccountNumber(string AccountNumber,stClient Client) {
  
 	for (stClient &C : vClient) { 
 		if (C.AccountNumber==AccountNumber) {
@@ -871,7 +871,7 @@ bool DeleteClientByAccountNumber(string AccountNumber, vector<stClient>& vClient
 	stClient Client;
 	char Answer = 'n';
 
-	if (FindClientByAccountNumber(AccountNumber,vClient, Client)) {
+	if (FindClientByAccountNumber(AccountNumber, Client)) {
 		cout << "\nThe Following Client Details:\n";
 		PrintClientRecord(Client);
 		cout << "\nAre you sure to delete this client ? y/n ? ";
