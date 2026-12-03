@@ -821,15 +821,15 @@ void PrintAllClientsData(vector <stClient> vClients)
 //=====================================
 //=====================================
 //#49/3 Find Client By Account Number
-bool FindClientByAccountNumber(string AccountNumber,stClient Client) {
- 
-	for (stClient &C : vClient) { 
-		if (C.AccountNumber==AccountNumber) {
-			Client = C;
-			return true;
-		}
-	}
-	return false;
+bool FindClientByAccountNumber(string AccountNumber, stClient& Client) {
+    vector<stClient> vClient = LoadClientDataFromFile(ClientFileName);
+    for (stClient C : vClient) {
+        if (C.AccountNumber == AccountNumber) {
+            Client = C;
+            return true;
+        }
+    }
+    return false;
 }
 string ReadAccountNumber() {
 	string AccountNumber;
